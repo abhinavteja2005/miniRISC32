@@ -6,32 +6,53 @@ Artix-7 FPGA (Nexys A7) at 100 MHz.
 
 Built as part of the Computer Organization and Architecture Laboratory course at IIT Kharagpur
 (Autumn 2025).
-
 ## Architecture Overview
-┌─────────────────────────────────────────────┐
-                │              CONTROL PATH (FSM)             │
-                │  23 states · hardwired · Moore-style        │
-                │  FETCH→IF_WAIT→IR_LATCH→DECODE→EXEC→WB     │
-                └────────────┬───────────────┬────────────────┘
-                     control │signals        │ opcode/funct
-                ┌────────────▼───────────────▼────────────────┐
-                │              DATAPATH                       │
-                │                                             │
-                │  ┌────┐  ┌──────────┐  ┌─────┐  ┌───────┐ │
-                │  │ PC │→ │ Instr    │→ │ Reg │→ │  ALU  │ │
-                │  │Unit│  │ Register │  │ File│  │(16 op)│ │
-                │  └────┘  └──────────┘  └─────┘  └───────┘ │
-                │       ↕                    ↕               │
-                │  ┌─────────┐         ┌──────────┐          │
-                │  │  IMEM   │         │  DMEM    │          │
-                │  │  (BRAM) │         │  (BRAM)  │          │
-                │  └─────────┘         └──────────┘          │
-                └─────────────────────────────────────────────┘
 
-This is a **multi-cycle** design, not single-cycle or pipelined. Each instruction takes
-between 4 and 7 clock cycles depending on its type. The ALU, register file, and memory are
-shared across cycles, with intermediate registers (IR, ALU output buffer, register data
-buffers) holding values between stages.
+```text
+┌──────────────────────────────────────────────────────────────────────┐
+│                     CONTROL PATH (FSM)                               │
+│              23 states · hardwired · Moore-style                     │
+│          FETCH → IF_WAIT → IR_LATCH → DECODE → EXEC → WB             │
+└───────────────┬───────────────────────────────┬──────────────────────┘
+                │ control signals               │ opcode/funct
+┌───────────────▼───────────────────────────────▼──────────────────────┐
+│                           DATAPATH                                   │
+│                                                                      │
+│  ┌────┐   ┌──────────┐   ┌──────┐   ┌────────┐                        │
+│  │ PC │→→ │ Instr.   │→→ │ Reg  │→→ │  ALU   │                        │
+│  │Unit│   │ Register │   │ File │   │ (16 op)│                        │
+│  └────┘   └──────────┘   └──────┘   └────────┘                        │
+│      ↕                         ↕                                     │
+│  ┌─────────┐             ┌─────────┐                                 │
+│  │  IMEM   │             │  DMEM   │                                 │
+│  │ (BRAM)  │             │ (BRAM)  │                                 │
+│  └─────────┘             └─────────┘                                 │
+└──────────────────────────────────────────────────────────────────────┘
+```
+
+This is a **multi-cycle** processor (not single-cycle or pipelined). Each instruction
+takes **4–7 clock cycles**, depending on the instruction type. Hardware resources such as
+the **ALU**, **register file**, and **memories** are reused across cycles, while
+intermediate registers (IR, ALU output register, register-data buffers) preserve values
+between execution stages.
+
+```mermaid
+flowchart TB
+    CP["Control Path (23-state FSM)"]
+    DP["Datapath"]
+    PC["PC Unit"]
+    IR["Instruction Register"]
+    RF["Register File"]
+    ALU["16-op ALU"]
+    IM["Instruction Memory"]
+    DM["Data Memory"]
+
+    CP -->|control signals| DP
+    DP -->|opcode/funct| CP
+    PC --> IR --> RF --> ALU
+    IM --> IR
+    RF <--> DM
+```
 
 ## What's Implemented
 
