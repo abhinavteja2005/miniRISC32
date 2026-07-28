@@ -1,0 +1,52 @@
+# === Xilinx Vivado ===
+*.jou
+*.log
+*.str
+*.xpr
+*.runs/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.sim/
+*.srcs/
+*.gen/
+*.hbs
+.Xil/
+vivado_*.backup.jou
+vivado_*.backup.log
+webtalk*.jou
+webtalk*.log
+usage_statistics_webtalk.*
+*.bit
+*.ltx
+*.dcp
+*.wdb
+*.vcd
+
+# === Simulation outputs ===
+*.vvp
+*.lxt
+*.fst
+
+# === Python ===
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# === OS junk ===
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# === IDE ===
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# === Build outputs ===
+*.o
+*.out
