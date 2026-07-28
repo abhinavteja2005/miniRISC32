@@ -103,17 +103,29 @@ All branches compute target as `PC + sign_ext(imm)`.
 
 ## Instruction Encoding Formats
 
-### R-Type
-[31:26] [25:21] [20:16] [15:11] [10:6] [5:0]
-opcode rs rt rd don't care funct
+# Instruction Encoding Formats
 
-### I-Type
-[31:26] [25:21] [20:16] [15:0]
-opcode rs rt immediate (16-bit)
+## R-Type
 
-### J-Type
-[31:26] [25:0]
-opcode target (26-bit)
+| 31:26 | 25:21 | 20:16 | 15:11 | 10:6 | 5:0 |
+|:-----:|:-----:|:-----:|:-----:|:----:|:---:|
+| opcode | rs | rt | rd | don't care | funct |
+
+---
+
+## I-Type
+
+| 31:26 | 25:21 | 20:16 | 15:0 |
+|:-----:|:-----:|:-----:|:----:|
+| opcode | rs | rt | immediate (16-bit) |
+
+---
+
+## J-Type
+
+| 31:26 | 25:0 |
+|:-----:|:----:|
+| opcode | target (26-bit) |
 
 ---
 
